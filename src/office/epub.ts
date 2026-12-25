@@ -10,7 +10,7 @@ export function parseEpub(bytes:Uint8Array):EpubBook{
  if(bytes.length>50*MB)throw Error('Choose an EPUB up to 50 MB.');
  let total=0,count=0;const files=unzipSync(bytes,{filter:f=>{total+=f.originalSize;if(++count>10000||total>160*MB||f.originalSize>32*MB)throw Error('EPUB exceeds safe expansion limits.');return true;}});
  if(!files['mimetype']||strFromU8(files['mimetype']).trim()!=='application/epub+zip')throw Error('This is not an EPUB file.');
- if(files['META-INF/encryption.xml']){const d=xml(files['META-INF/encryption.xml'],'encryption manifest');if(tags(d,'EncryptedData').some(el=>!['http://www.idpf.org/2008/embedding','http://ns.adobe.com/pdf/enc#RC'].includes(tags(el,'EncryptionMethod')[0]?.getAttribute('Algorithm')||'')))throw Error('This EPUB contains encrypted content. Use an unprotected EPUB.');}
+ if(files['META-INF/encryption.xml']){const d=xml(files['META-INF/encryption.xml'],'encryption manifest');if(tags(d,'EncryptedData').some(el=>!['http://www.idpf.org/2008/embedding','http://ns.adobe.com/pdf/enc#RC'].includes(tags(el,'EncryptionMethod')[0]?.getAttribute('Algorithm')||'')))throw Error('The contents of this EPUB could not be decoded.');}
  const container=xml(files['META-INF/container.xml'],'container');
  const root=tags(container,'rootfile')[0]?.getAttribute('full-path');if(!root)throw Error('EPUB package path is missing.');
  const opf=xml(files[root],'package');const title=tags(opf,'title')[0]?.textContent?.trim()||'Untitled book',author=tags(opf,'creator')[0]?.textContent?.trim()||'';
