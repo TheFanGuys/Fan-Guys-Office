@@ -6,7 +6,7 @@ with zipfile.ZipFile(path,'w') as z:
  z.writestr('mimetype','application/epub+zip')
  z.writestr('META-INF/container.xml','<container xmlns="urn:oasis:names:tc:opendocument:xmlns:container"><rootfiles><rootfile full-path="OEBPS/book.opf"/></rootfiles></container>')
  z.writestr('OEBPS/book.opf','<package xmlns="http://www.idpf.org/2007/opf" xmlns:dc="http://purl.org/dc/elements/1.1/"><metadata><dc:title>Field Notes</dc:title><dc:creator>Test Author</dc:creator></metadata><manifest><item id="b" href="b.xhtml"/><item id="a" href="a.xhtml"/></manifest><spine><itemref idref="a"/><itemref idref="b"/></spine></package>')
- z.writestr('OEBPS/a.xhtml','<html xmlns="http://www.w3.org/1999/xhtml"><body><h1>First Chapter</h1><p>Selected searchable text.</p><script>throw Error("Never execute")</script><p>'+('A sentence for pagination. '*150)+'</p></body></html>')
+ z.writestr('OEBPS/a.xhtml','<html xmlns="http://www.w3.org/1999/xhtml"><body><h1>First Chapter</h1><p>Selected searchable text. Ελληνικά Русский — café.</p><script>throw Error("Never execute")</script><p>'+('A sentence for pagination. '*150)+'</p></body></html>')
  z.writestr('OEBPS/b.xhtml','<html xmlns="http://www.w3.org/1999/xhtml"><body><h1>Second Chapter</h1><p>The final section marker.</p></body></html>')
 with sync_playwright() as p:
  browser=p.chromium.launch(executable_path=os.environ.get('CHROMIUM_EXECUTABLE'),args=['--no-sandbox'])
@@ -32,11 +32,17 @@ with sync_playwright() as p:
  assert 'The final section marker.' in Path(d.value.path()).read_text()
  page.get_by_role('button',name='Close',exact=True).click()
  page.get_by_role('button',name='Convert to PDF').click()
+ page.get_by_role('heading',name='Your PDF is ready.').wait_for(timeout=120000)
+ with page.expect_download() as downloaded:
+  page.get_by_role('button',name='Download PDF').click()
+ assert 'Selected searchable text.' in subprocess.check_output(['pdftotext',downloaded.value.path(),'-']).decode()
+ page.get_by_role('button',name='Open in Office').click()
  page.get_by_role('button',name='Export',exact=True).wait_for(timeout=60000)
  # PDF saved in the existing document store, export from IndexedDB directly for verification
  data=page.evaluate('''async()=>{let a=await indexedDB.databases();let n=a.find(x=>x.name.includes('pdf'))||a[0];return await new Promise((res,rej)=>{let r=indexedDB.open(n.name);r.onsuccess=()=>{let db=r.result;let q=db.transaction('documents').objectStore('documents').getAll();q.onsuccess=()=>res(Array.from(q.result.find(d=>d.name.includes('office-epub-fixture')).bytes));q.onerror=rej;};r.onerror=rej;});}''')
  Path('/tmp/office-epub-output.pdf').write_bytes(bytes(data))
  content=subprocess.check_output(['pdftotext','/tmp/office-epub-output.pdf','-']).decode()
  assert 'Selected searchable text.' in content and 'The final section marker.' in content
+ assert 'Ελληνικά' in content and 'Русский' in content
  print('PASS: preview, spine order, sanitization, phone layout, TXT download, searchable PDF saved to Office')
  browser.close()

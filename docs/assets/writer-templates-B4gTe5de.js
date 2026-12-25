@@ -1,0 +1,1 @@
+export{I as writerTemplates}from"./OfficeHub-PZl4UaMt.js";

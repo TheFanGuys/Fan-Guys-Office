@@ -43,6 +43,8 @@ with tempfile.TemporaryDirectory() as temp:
   assert 'END LARGE BOOK' in result and 'BEGIN LARGE BOOK' not in result
   page.get_by_role('button',name='Close',exact=True).click()
   page.get_by_role('button',name='Convert to PDF').click()
+  page.get_by_role('heading',name='Your PDF is ready.').wait_for(timeout=120000)
+  page.get_by_role('button',name='Open in Office').click()
   page.get_by_role('button',name='Export',exact=True).wait_for(timeout=60000)
   data=page.evaluate("""async()=>{let a=await indexedDB.databases();let n=a.find(x=>x.name.includes('pdf'))||a[0];return await new Promise((res,rej)=>{let r=indexedDB.open(n.name);r.onsuccess=()=>{let q=r.result.transaction('documents').objectStore('documents').getAll();q.onsuccess=()=>res(Array.from(q.result.find(d=>d.name.includes('large-sections-2-2')).bytes));q.onerror=rej;};r.onerror=rej;});}""")
   pdf=Path(temp)/'range.pdf';pdf.write_bytes(bytes(data))
