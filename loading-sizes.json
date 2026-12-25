@@ -1,6 +1,6 @@
 {
-  "precacheRawBytes": 9557336,
-  "precacheGzipBytes": 3732138,
+  "precacheRawBytes": 9557313,
+  "precacheGzipBytes": 3732131,
   "files": [
     {
       "file": "index.html",
@@ -53,14 +53,14 @@
       "gzipBytes": 42329
     },
     {
-      "file": "assets/worker-engine-BCCrxWYm-BSxEeRiK.js",
+      "file": "assets/worker-engine-BCCrxWYm-BgR9hxtQ.js",
       "bytes": 689503,
-      "gzipBytes": 119719
+      "gzipBytes": 119718
     },
     {
-      "file": "assets/square-DJiP-nMc.js",
+      "file": "assets/square-h2WUXXqP.js",
       "bytes": 176,
-      "gzipBytes": 169
+      "gzipBytes": 170
     },
     {
       "file": "assets/signature_pad-WSRARgwh.js",
@@ -93,19 +93,19 @@
       "gzipBytes": 3113
     },
     {
+      "file": "assets/index-D8hMIINL.js",
+      "bytes": 787452,
+      "gzipBytes": 289033
+    },
+    {
       "file": "assets/index-CVia1gW7.css",
       "bytes": 64284,
       "gzipBytes": 12975
     },
     {
-      "file": "assets/index-BIVkB9J2.js",
-      "bytes": 787452,
-      "gzipBytes": 289036
-    },
-    {
-      "file": "assets/file-plus-corner-BcF4HM3E.js",
+      "file": "assets/file-plus-corner-C9zFUDlx.js",
       "bytes": 402,
-      "gzipBytes": 279
+      "gzipBytes": 280
     },
     {
       "file": "assets/browser-CdmhlLZb.js",
@@ -113,14 +113,14 @@
       "gzipBytes": 6131
     },
     {
-      "file": "assets/browser-BKLM0ThC-BCLQGPD6-Cz3-68p5.js",
+      "file": "assets/browser-BKLM0ThC-BCLQGPD6-BaE_JMcs.js",
       "bytes": 19411,
-      "gzipBytes": 4377
+      "gzipBytes": 4376
     },
     {
-      "file": "assets/arrow-up-CChOj0Y8.js",
+      "file": "assets/arrow-up-Bz11-wI9.js",
       "bytes": 328,
-      "gzipBytes": 230
+      "gzipBytes": 231
     },
     {
       "file": "assets/__vite-browser-external-BwpP9LFt.js",
@@ -128,34 +128,34 @@
       "gzipBytes": 108
     },
     {
-      "file": "assets/SignatureDialog-CFf0Qnfs.js",
+      "file": "assets/SignatureDialog-DB87IwhH.js",
       "bytes": 6408,
-      "gzipBytes": 2419
+      "gzipBytes": 2418
     },
     {
-      "file": "assets/PdfWorkspace-DOpIIEDO.js",
+      "file": "assets/PdfWorkspace-Chpk7owB.js",
       "bytes": 1209826,
-      "gzipBytes": 288418
+      "gzipBytes": 288417
     },
     {
-      "file": "assets/PageOrganizer-Cw6cj67F.js",
+      "file": "assets/PageOrganizer-at_hT9lB.js",
       "bytes": 6859,
-      "gzipBytes": 2703
+      "gzipBytes": 2702
     },
     {
-      "file": "assets/OfficeExport-DtcacTpb.js",
+      "file": "assets/OfficeExport-CV-Dknu4.js",
       "bytes": 1395,
       "gzipBytes": 710
     },
     {
-      "file": "assets/ExportDialog-Bf8d5A2o.js",
+      "file": "assets/ExportDialog-BZncnfFg.js",
       "bytes": 4520,
       "gzipBytes": 1840
     },
     {
-      "file": "assets/EpubStudio-Zp3jVQuv.js",
-      "bytes": 13207,
-      "gzipBytes": 5439
+      "file": "assets/EpubStudio-DrpsMjT5.js",
+      "bytes": 13184,
+      "gzipBytes": 5437
     }
   ]
 }
