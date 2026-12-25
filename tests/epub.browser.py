@@ -21,6 +21,7 @@ with sync_playwright() as p:
  assert page.locator('.epub-paper').inner_text().startswith('First Chapter')
  assert 'Never execute' not in page.locator('.epub-paper').inner_text()
  page.get_by_role('button',name='Next section').click()
+ page.get_by_text('The final section marker.',exact=True).wait_for()
  assert 'The final section marker.' in page.locator('.epub-paper').inner_text()
  assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
  page.screenshot(path='/tmp/office-epub-mobile.png',full_page=True)
