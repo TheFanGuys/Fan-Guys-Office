@@ -9,7 +9,7 @@ function coreManifest(entries:any[]){
  const keep=new Set<string>(['index.html','icons/mark.svg','icons/apple-touch-icon.png','manifest.webmanifest','vendor/stamps/manifest.json','vendor/stamps/stamps.pdf','brand/office-192.png','brand/office-180.png','brand/office-512.png','brand/office-badge.webp']);
  const seen=new Set<string>();
  function visit(key:string){if(seen.has(key))return;seen.add(key);const item=manifest[key];if(!item)return;keep.add(item.file);for(const asset of [...(item.css||[]),...(item.assets||[])])keep.add(asset);for(const imported of item.imports||[])visit(imported);}
- for(const key of ['index.html','src/components/PdfWorkspace.tsx','src/components/PageOrganizer.tsx','src/components/SignatureDialog.tsx','src/components/ExportDialog.tsx'])visit(key);
+ for(const key of ['index.html','src/components/PdfWorkspace.tsx','src/components/PageOrganizer.tsx','src/components/SignatureDialog.tsx','src/components/ExportDialog.tsx','src/office/EpubStudio.tsx'])visit(key);
  // Workers are emitted as separate assets rather than regular JS import-graph entries.
  for(const e of entries)if(/\/worker-engine-|\/pdf\.worker|\/pdfium-[\w-]+\.wasm$/.test(e.url))keep.add(e.url);
  // Worker-generated chunks can have static imports outside Vite's main manifest graph.
